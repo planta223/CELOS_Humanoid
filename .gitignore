@@ -1,5 +1,7 @@
-# ROS 2 / colcon
+# ROS 2
 _colcon/
+core/upstream/
+
 
 # Python
 .venv/
