@@ -1,7 +1,5 @@
 # ROS 2 / colcon
-build/
-install/
-log/
+_colcon/
 
 # Python
 .venv/
