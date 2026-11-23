@@ -1,0 +1,6 @@
+# 도달 영역 분석 및 결과 시각화용 패키지
+numpy
+scipy
+pandas
+matplotlib
+
