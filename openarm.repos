@@ -8,3 +8,8 @@ repositories:
     type: git
     url: https://github.com/enactic/openarm_ros2.git
     version: main
+
+  openarm_mujoco:
+    type: git
+    url: https://github.com/enactic/openarm_mujoco.git
+    version: 3.1.0

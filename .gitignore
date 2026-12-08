@@ -6,6 +6,7 @@ core/upstream/
 
 # Python
 .venv/
+.venvs/
 __pycache__/
 *.py[cod]
 .pytest_cache/
