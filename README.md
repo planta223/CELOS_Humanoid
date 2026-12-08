@@ -75,3 +75,43 @@ colcon --log-base _colcon/log build \
 ```bash
 source _colcon/install/setup.bash
 ```
+
+
+## MuJoCo 환경 구축
+
+공식 OpenArm V2 MJCF는 `core/upstream/openarm_mujoco`에 가져오고,
+프로젝트 코드는 `core/src/celos_mujoco`에 둔다. Python 환경은 ROS 2
+패키지를 함께 사용할 수 있도록 `--system-site-packages`로 생성한다.
+
+```bash
+python3 -m venv --system-site-packages .venvs/mujoco
+
+.venvs/mujoco/bin/python -m pip install "mujoco==3.8.1"
+.venvs/mujoco/bin/python -m pip install \
+  --no-deps \
+  -e core/upstream/openarm_mujoco
+.venvs/mujoco/bin/python -m pip install \
+  -e "core/src/celos_mujoco[test]"
+```
+
+환경을 활성화하고 OpenArm V2 pedestal 모델을 검사한다.
+
+```bash
+source .venvs/mujoco/bin/activate
+celos-mujoco-inspect \
+  --scene pedestal-position \
+  --names \
+  --steps 10
+```
+
+지원하는 scene은 다음과 같다.
+
+- `pedestal-position`
+- `pedestal-effort`
+- `bimanual`
+
+자동 테스트는 다음 명령으로 실행한다.
+
+```bash
+python -m pytest core/src/celos_mujoco/tests
+```

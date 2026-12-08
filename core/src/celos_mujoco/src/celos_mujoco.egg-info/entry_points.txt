@@ -1,0 +1,2 @@
+[console_scripts]
+celos-mujoco-inspect = celos_mujoco.inspect_model:main

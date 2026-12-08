@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "celos-mujoco"
+version = "0.1.0"
+description = "MuJoCo integration and validation tools for CELOS Humanoid"
+requires-python = ">=3.10"
+dependencies = [
+  "mujoco==3.8.1",
+  "openarm-mujoco==3.1.0",
+  "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=6.2"]
+
+[project.scripts]
+celos-mujoco-inspect = "celos_mujoco.inspect_model:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/celos_mujoco/config" = ["config/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
