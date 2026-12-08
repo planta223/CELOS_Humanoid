@@ -91,7 +91,7 @@ python3 -m venv --system-site-packages .venvs/mujoco
   --no-deps \
   -e core/upstream/openarm_mujoco
 .venvs/mujoco/bin/python -m pip install \
-  -e "core/src/celos_mujoco[test]"
+  -e "core/src/celos_mujoco[test,record]"
 ```
 
 환경을 활성화하고 OpenArm V2 pedestal 모델을 검사한다.
@@ -114,4 +114,13 @@ celos-mujoco-inspect \
 
 ```bash
 python -m pytest core/src/celos_mujoco/tests
+```
+
+OpenArm V2 pedestal 동역학 데모를 MP4로 녹화한다.
+
+```bash
+celos-mujoco-record \
+  --output _artifacts/mujoco/openarm_v2_pedestal_demo.mp4 \
+  --duration 10 \
+  --fps 30
 ```

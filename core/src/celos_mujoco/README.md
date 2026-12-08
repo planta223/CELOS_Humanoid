@@ -17,3 +17,15 @@ Available scenes are `pedestal-position`, `pedestal-effort`, and `bimanual`.
 ```bash
 python -m pytest core/src/celos_mujoco/tests
 ```
+
+## Record the dynamics demo
+
+The recording starts from the official `home` keyframe and applies smooth,
+mirrored position targets to both arms and grippers.
+
+```bash
+celos-mujoco-record \
+  --output _artifacts/mujoco/openarm_v2_pedestal_demo.mp4 \
+  --duration 10 \
+  --fps 30
+```

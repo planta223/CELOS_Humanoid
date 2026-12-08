@@ -15,9 +15,11 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=6.2"]
+record = ["imageio[ffmpeg]>=2.31,<3"]
 
 [project.scripts]
 celos-mujoco-inspect = "celos_mujoco.inspect_model:main"
+celos-mujoco-record = "celos_mujoco.record_scene:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

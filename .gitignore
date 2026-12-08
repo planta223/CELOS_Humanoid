@@ -7,8 +7,10 @@ core/upstream/
 # Python
 .venv/
 .venvs/
+_artifacts/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 
 # IDE and OS

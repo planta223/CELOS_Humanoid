@@ -1,6 +1,0 @@
-mujoco==3.8.1
-openarm-mujoco==3.1.0
-PyYAML<7,>=6.0
-
-[test]
-pytest>=6.2
